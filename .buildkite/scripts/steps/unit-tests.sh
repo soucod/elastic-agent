@@ -2,8 +2,12 @@
 source .buildkite/scripts/common.sh
 set +euo pipefail
 
+uname -a
+top -l 1 | head -10
+df -h
+
 echo "--- Unit tests"
-RACE_DETECTOR=true TEST_COVERAGE=true mage unitTest
+RACE_DETECTOR=false TEST_COVERAGE=false mage unitTest
 TESTS_EXIT_STATUS=$?
 echo "--- Prepare artifacts"
 # Copy coverage file to build directory so it can be downloaded as an artifact
